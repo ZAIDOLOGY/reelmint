@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reelmint Studio — Links</title>
+<meta name="description" content="Product reels & AI ads, tools for small businesses, and the products featured on @thereelmint.">
+<meta property="og:title" content="Reelmint Studio">
+<meta property="og:description" content="Product reels & AI ads · tools for small businesses · featured products">
+<meta property="og:image" content="img/featured_frameform.jpg">
+<link rel="icon" href="img/favicon.png">
+<style>
+  @font-face{font-family:Inter;src:url(Inter.ttf) format("truetype");font-weight:100 900;font-display:swap}
+  :root{--ink:#0B1F1A;--ink2:#12302a;--mint:#2EE6A8;--mint2:#10B985;--text:#eafff7;--muted:#9cc4b7;--card:#10251f;--line:#1f4038}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(120% 60% at 50% 0%,#14352d 0%,var(--ink) 60%);color:var(--text);min-height:100vh}
+  main{max-width:520px;margin:0 auto;padding:28px 16px 48px}
+  header{text-align:center;margin-bottom:26px}
+  header img{width:92px;height:92px;border-radius:50%;box-shadow:0 10px 30px rgba(46,230,168,.25)}
+  h1{font-size:24px;font-weight:800;margin-top:12px;letter-spacing:-.3px}
+  .handle{color:var(--mint);font-weight:700;font-size:14px;margin-top:4px}
+  .tag{color:var(--muted);font-size:14px;margin-top:8px;line-height:1.45}
+  h2{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:26px 4px 10px}
+  .featured{display:block;text-decoration:none;color:inherit;border-radius:20px;overflow:hidden;background:var(--card);border:2px solid var(--mint);box-shadow:0 12px 40px rgba(46,230,168,.18)}
+  .featured img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
+  .featured .body{padding:16px 18px 18px}
+  .featured .pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:1.5px;color:var(--ink);background:var(--mint);padding:4px 10px;border-radius:20px}
+  .featured h3{font-size:20px;font-weight:800;margin-top:10px}
+  .featured p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.45}
+  .btn{display:block;text-align:center;margin-top:14px;padding:14px;border-radius:14px;background:var(--mint);color:var(--ink);font-weight:800;font-size:16px}
+  .link{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px;transition:border-color .15s,transform .15s}
+  .link:hover,.link:focus-visible{border-color:var(--mint);transform:translateY(-1px);outline:none}
+  .link img{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:none;background:#fff}
+  .link .t{font-weight:800;font-size:16px}
+  .link .s{color:var(--muted);font-size:13px;margin-top:2px;line-height:1.35}
+  .link .go{margin-left:auto;color:var(--mint);font-weight:800;font-size:20px;padding-right:6px}
+  .ico{width:64px;height:64px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--ink2);font-size:30px}
+  footer{text-align:center;color:var(--muted);font-size:12px;margin-top:30px;line-height:1.6}
+  footer a{color:var(--mint)}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="img/logo.png" alt="Reelmint Studio logo">
+    <h1>Reelmint Studio</h1>
+    <div class="handle">@thereelmint</div>
+    <p class="tag">Product reels &amp; AI ads that stop the scroll.<br>Tools for small businesses, shown properly.</p>
+  </header>
+
+  <h2>Featured in our latest reel</h2>
+  <div id="featured"></div>
+
+  <h2>Our tools</h2>
+  <div id="tools"></div>
+
+  <h2>Work with us</h2>
+  <div id="services"></div>
+
+  <div id="pastWrap" class="hidden"><h2>Previously featured</h2><div id="past"></div></div>
+
+  <footer>
+    Follow <a href="https://www.instagram.com/thereelmint/">@thereelmint</a> for new reels.<br>
+    Paid features are marked as ads on Instagram.
+  </footer>
+</main>
+
+<script>
+/* ===== EDIT HERE =====
+   FEATURED: the product in the latest reel. When a new reel goes up, move the old one into PAST and put the new one here.
+   Links get ?utm_source=instagram&utm_medium=bio&utm_campaign=<campaign> so each site can see the visits came from here. */
+const FEATURED = {
+  label: 'NEW REEL', title: 'FRAMEFORM: AI product & UGC ads',
+  text: 'Turn one product photo into a scroll-stopping video ad. See the sample ads and get started.',
+  img: 'img/featured_frameform.jpg', url: 'https://www.frameformads.com/', button: 'See sample ads', campaign: 'frameform_reel01'
+};
+const TOOLS = [
+  { title: 'ToolbeltDocs', text: 'Free estimates, invoices & work orders for contractors. No sign-up.', img: 'img/toolbeltdocs.jpg', url: 'https://toolbeltdocs.com/', campaign: 'toolbeltdocs' },
+  { title: 'Business templates', text: 'Spreadsheet & planner templates on Etsy (CraftDigitArt).', img: 'img/etsy.jpg', url: 'https://www.etsy.com/shop/CraftDigitArt', campaign: 'etsy' },
+];
+const SERVICES = [
+  { title: 'Get a reel like ours', text: 'AI UGC & product video ads for your brand (FRAMEFORM).', icon: '🎬', url: 'https://www.frameformads.com/', campaign: 'services' },
+];
+const PAST = [
+  // { title: 'Brand name', text: 'What it is', img: 'img/brand.jpg', url: 'https://brand.com/product', campaign: 'brand_reel07' },
+];
+/* ===== END EDIT ===== */
+
+function tagged(url, campaign){
+  const u = new URL(url);
+  u.searchParams.set('utm_source','instagram'); u.searchParams.set('utm_medium','bio'); u.searchParams.set('utm_campaign',campaign);
+  return u.toString();
+}
+function esc(s){ return s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function link(it){
+  const pic = it.img ? `<img src="${it.img}" alt="">` : `<span class="ico" aria-hidden="true">${it.icon||'🔗'}</span>`;
+  return `<a class="link" href="${tagged(it.url,it.campaign)}" target="_blank" rel="noopener">${pic}<span><span class="t">${esc(it.title)}</span><br><span class="s">${esc(it.text)}</span></span><span class="go" aria-hidden="true">›</span></a>`;
+}
+const f = FEATURED;
+document.getElementById('featured').innerHTML =
+  `<a class="featured" href="${tagged(f.url,f.campaign)}" target="_blank" rel="noopener"><img src="${f.img}" alt="${esc(f.title)}"><div class="body"><span class="pill">${esc(f.label)}</span><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><span class="btn">${esc(f.button)} →</span></div></a>`;
+document.getElementById('tools').innerHTML = TOOLS.map(link).join('');
+document.getElementById('services').innerHTML = SERVICES.map(link).join('');
+if (PAST.length){ document.getElementById('past').innerHTML = PAST.map(link).join(''); document.getElementById('pastWrap').classList.remove('hidden'); }
+</script>
+</body>
+</html>
